@@ -1,0 +1,623 @@
+@import "../variables";
+
+#admin-usuarios--container {
+  width: 100%;
+  height: 100vh;
+  // margin-left: 15%;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  .left {
+    width: 50%;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 30% 70%;
+    justify-items: center;
+    align-items: center;
+    padding: 0 15px;
+    .up {
+      width: 100%;
+      //height: 100%;
+      padding-top: 40px;
+      padding-bottom: 20px;
+      //Gestor de Ejercicios
+      h3 {
+        margin-top: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+    }
+    .down {
+      width: 100%;
+      max-height: 95%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+
+      .header--container {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        h3 {
+          font-size: 1.3rem;
+          font-weight: 600;
+        }
+        input {
+          width: 50%;
+          padding: 2px 0;
+          text-indent: 5px;
+          font-size: 1rem;
+          border: 1px solid $secondary-color;
+          border-radius: 5px;
+          &:focus {
+            outline: none;
+          }
+        }
+      }
+      .usuarios--container {
+        width: -webkit-fill-available;
+        overflow-y: scroll;
+        table {
+          width: -webkit-fill-available;
+          border-collapse: collapse;
+          border-radius: 10px;
+          th,
+          td {
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #ddd;
+          }
+          td.btns {
+            //display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            button.noMiembro{
+              background-color: gray;
+              cursor: not-allowed;
+              pointer-events: none;
+            }
+          }
+          td.anular-estilos {
+            display: table-cell;
+          }
+          button {
+            background-color: $primary-color;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 2px 2px;
+            transform: scale(0.7);
+            cursor: pointer;
+            &:first-of-type {
+              background-color: $boton-verde;
+            }
+            &:nth-of-type(2) {
+              background-color: $boton-naranja;
+            }
+          }
+        }
+      }
+    }
+  }
+  .rigth {
+    height: 100vh;
+    width: 50%;
+    display: grid;
+    grid-template-rows: 65% 35%;
+    justify-items: center;
+    align-items: center;
+    .up {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid red;
+    }
+    .down {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      img{
+        max-height: 100%;
+      }
+    }
+  }
+  .modal-rutinas--container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: $sutil-color;
+    .modal-rutinas-content--container {
+      width: 93%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background-color: $background-color;
+      border-radius: 15px;
+      box-shadow: 0 0 25px 0 rgba(99, 99, 99, 0.5);
+      & > button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 10px;
+        font-size: 0.9rem;
+        color: $background-color;
+        background-color: $primary-color;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        &:first-of-type {
+          background-color: $primary-color;
+        }
+      }
+      & > h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $primary-color;
+      }
+    }
+  }
+  .modal-modificar_peso--container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: $sutil-color;
+    .modal-modificar_peso-content--container {
+      min-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background-color: $background-color;
+      border-radius: 15px;
+      box-shadow: 0 0 25px 0 rgba(99, 99, 99, 0.5);
+      input {
+        width: 100%;
+        padding: 2px 0;
+        text-indent: 5px;
+        font-size: 1rem;
+        border: 1px solid $secondary-color;
+        border-radius: 5px;
+        &:focus {
+          outline: none;
+        }
+      }
+      & > h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $primary-color;
+      }
+      & > p {
+        margin: -5px 0 10px 0;
+        align-self: flex-start;
+        font-weight: 500;
+      }
+      & > form {
+        width: 100%;
+        .input-group--container {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          column-gap: 20px;
+          width: 100%;
+        }
+        .input--container {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          margin-bottom: 10px;
+          & > label {
+            margin-top: 15px;
+          }
+          input,
+          text {
+            width: 100%;
+            padding: 2px 0;
+            font-size: 1rem;
+            border: 1px solid $secondary-color;
+            border-radius: 5px;
+            &:focus {
+              outline: none;
+            }
+          }
+        }
+        & > button {
+          width: 100%;
+          margin-top: 20 px;
+          padding: 10px;
+          font-size: 0.9rem;
+          color: $background-color;
+          background-color: $primary-color;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          &:first-of-type {
+            background-color: $boton-verde;
+          }
+        }
+      }
+      & > button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 10px;
+        font-size: 0.9rem;
+        color: $background-color;
+        background-color: $primary-color;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        &:first-of-type {
+          background-color: $primary-color;
+        }
+        
+      }
+    }
+  }
+  .modal-dietas--container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: $sutil-color;
+    .modal-dietas-content--container {
+      width: 93%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background-color: $background-color;
+      border-radius: 15px;
+      box-shadow: 0 0 25px 0 rgba(99, 99, 99, 0.5);
+      & > button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 10px;
+        font-size: 0.9rem;
+        color: $background-color;
+        background-color: $primary-color;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        &:first-of-type {
+          background-color: $primary-color;
+        }
+      }
+      & > h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $primary-color;
+      }
+    }
+  }
+
+  .modal-membresia--container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: $sutil-color;
+    .modal-add-membresia-content--container {
+      min-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background-color: $background-color;
+      border-radius: 15px;
+      box-shadow: 0 0 25px 0 rgba(99, 99, 99, 0.5);
+      input {
+        width: 100%;
+        padding: 2px 0;
+        text-indent: 5px;
+        font-size: 1rem;
+        border: 1px solid $secondary-color;
+        border-radius: 5px;
+        &:focus {
+          outline: none;
+        }
+      }
+      & > h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $primary-color;
+      }
+      & > p {
+        margin: -5px 0 10px 0;
+        align-self: flex-start;
+        font-weight: 500;
+      }
+      & > form {
+        width: 100%;
+        .input-group--container {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          column-gap: 20px;
+          width: 100%;
+        }
+        .input--container {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          margin-bottom: 10px;
+          input,
+          textarea {
+            width: 100%;
+            padding: 2px 0;
+            font-size: 1rem;
+            border: 1px solid $secondary-color;
+            border-radius: 5px;
+            &:focus {
+              outline: none;
+            }
+          }
+          .select-tipo-membresia{
+            width: 100%;
+            padding: 2px 0;
+            font-size: 1rem;
+            border: 1px solid $sutil-color;
+            border-radius: 5px;
+            &:focus {
+              outline: none;
+            }
+          }
+        }
+        & > button {
+          width: 100%;
+          margin-top: 20 px;
+          padding: 10px;
+          font-size: 0.9rem;
+          color: $background-color;
+          background-color: $primary-color;
+          border: none;
+          border-radius: 5px;
+          &:first-of-type {
+            background-color: $boton-verde;
+          }
+        }
+      }
+      & > button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 10px;
+        font-size: 0.9rem;
+        color: $background-color;
+        background-color: $primary-color;
+        border: none;
+        border-radius: 5px;
+        &:first-of-type {
+          background-color: $primary-color;
+        }
+      }
+    }
+    .modal-ver-membresia-content--container {
+      min-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background-color: $background-color;
+      border-radius: 15px;
+      box-shadow: 0 0 25px 0 rgba(99, 99, 99, 0.5);
+      text {
+        width: 100%;
+        padding: 2px 0;
+        text-indent: 5px;
+        font-size: 1rem;
+        border: 1px solid $secondary-color;
+        border-radius: 5px;
+        &:focus {
+          outline: none;
+        }
+      }
+      & > h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $primary-color;
+      }
+      & > p {
+        margin: -5px 0 10px 0;
+        align-self: flex-start;
+        font-weight: 500;
+      }
+        .input-group--container {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          column-gap: 20px;
+          width: 100%;
+        }
+        .input--container {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          margin-bottom: 10px;
+          text,
+          textarea {
+            width: 100%;
+            padding: 2px 0;
+            font-size: 1rem;
+            border: 1px solid $secondary-color;
+            border-radius: 5px;
+            &:focus {
+              outline: none;
+            }
+          }
+        }
+      & > button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 10px;
+        font-size: 0.9rem;
+        color: $background-color;
+        background-color: $primary-color;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        &:first-of-type {
+          background-color: $primary-color;
+        }
+      }
+      .renovaciones--container {
+        width: 100%;
+        max-height: 300px;
+        overflow-y: scroll;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 10px;
+        .renovacion--container {
+          width: -webkit-fill-available;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          // margin-bottom: 10px;
+          padding: 10px;
+          &:hover {
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 0 5px 0 rgba(99, 99, 99, 0.5);
+          }
+          & > h5 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: $primary-color;
+          }
+          & > p {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: $sutil-color-transparency;
+          }
+          .detalle--container {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            & > p {
+              margin: 0;
+              font-size: 0.8rem;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+    .modal-eliminar-membresia-content--container {
+      min-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background-color: $background-color;
+      border-radius: 15px;
+      box-shadow: 0 0 25px 0 rgba(99, 99, 99, 0.5);
+      & > h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: $primary-color;
+      }
+      & > p {
+        margin: -5px 0 10px 0;
+        align-self: center;
+        font-weight: 500;
+      }
+      div.btns{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        button{
+          width: 100%;
+          margin-top: 20px;
+          padding: 10px;
+          font-size: 1rem;
+          color: $background-color;
+          background-color: $primary-color;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          margin-left: 10px;
+          margin-right: 10px;
+          &:first-of-type{
+            background-color: $boton-verde;
+          }
+        }
+      }
+      // & > button {
+      //   width: 100%;
+      //   margin-top: 5px;
+      //   padding: 10px;
+      //   font-size: 0.9rem;
+      //   color: $background-color;
+      //   background-color: $primary-color;
+      //   border: none;
+      //   border-radius: 5px;
+      //   &:first-of-type {
+      //     background-color: $primary-color;
+      //   }
+      // }
+    }
+  }
+}

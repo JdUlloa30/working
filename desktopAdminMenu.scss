@@ -1,0 +1,64 @@
+@import "../variables";
+
+#side-admin-menu--container {
+  width: 13%;
+  height: 100vh;
+  max-height: 100vh;
+  top:0;
+  position: -webkit-sticky; /* for Safari */
+  position: sticky;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 10px;
+  color: $background-color;
+  background-color: $primary-color;
+  h1 {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.4rem;
+  }
+  .admin-menu-items--container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    .menu-admin-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: $background-color;
+      & > i, & > svg {
+        margin-right: 10px;
+      }
+    }
+  }
+  .buttons--container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 10px;
+    button {
+      width: 90%;
+      padding: 5px 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: $primary-color;
+      background-color: $background-color;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      &:first-of-type {
+        margin-bottom: 15px;
+      }
+    }
+  }
+}

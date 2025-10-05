@@ -1,0 +1,42 @@
+@import "../_variables.scss";
+
+#notificaciones {
+  padding-bottom: 60px;
+  .cabecera {
+    padding: 20px;
+    color: $background-color;
+    background-color: $primary-color;
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.75);
+    h2 {
+      margin: 0 0 10px 0;
+      font-weight: 600;
+      font-size: 1.4rem;
+    }
+  }
+  .notificaciones--box {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    align-items: center;
+    .left {
+      width: 20%;
+      padding: 10px;
+      img {
+        width: -webkit-fill-available;
+      }
+    }
+    .right {
+      width: 80%;
+      padding: 20px;
+      h3 {
+        margin: 0;
+        color: $primary-color;
+      }
+      p {
+        margin: 0;
+        font-weight: 500;
+      }
+    }
+  }
+}
